@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cottage & Co. — Book Your Appointment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root {
+            --clay: #b5583c;
+            --clay-dark: #8a4028;
+            --moss: #4a5a3f;
+            --paper: #f6f1e7;
+            --ink: #2c2620;
+            --linen: #efe6d4;
+            --radius: 2px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Work Sans', sans-serif;
+            line-height: 1.5;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .wrap {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            padding: 22px 0;
+            border-bottom: 1px solid #ddd0b3;
+        }
+
+        header .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Fraunces', serif;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .logo span {
+            color: var(--clay);
+            font-style: italic;
+        }
+
+        nav a {
+            margin-left: 28px;
+            text-decoration: none;
+            font-size: 14px;
+            color: var(--ink);
+            opacity: 0.75;
+        }
+
+        .hero {
+            padding: 70px 0 60px;
+            border-bottom: 1px solid #ddd0b3;
+        }
+
+        .hero .eyebrow {
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--moss);
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 60px);
+            line-height: 1.02;
+            max-width: 680px;
+        }
+
+        .hero h1 em {
+            color: var(--clay);
+            font-style: italic;
+        }
+
+        .hero p {
+            max-width: 480px;
+            margin-top: 18px;
+            font-size: 17px;
+            color: #5a5142;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: var(--clay);
+            color: var(--paper);
+            text-decoration: none;
+            font-size: 14px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: var(--clay-dark);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn.ghost {
+            background: none;
+            color: var(--ink);
+            border: 1px solid var(--ink);
+        }
+
+        section {
+            padding: 56px 0;
+            border-bottom: 1px solid #ddd0b3;
+        }
+
+        .section-head {
+            margin-bottom: 32px;
+        }
+
+        .section-head .eyebrow {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--moss);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .section-head h2 {
+            font-size: 32px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1px;
+            background: #ddd0b3;
+            border: 1px solid #ddd0b3;
+        }
+
+        .service {
+            background: var(--paper);
+            padding: 22px;
+            cursor: pointer;
+        }
+
+        .service:hover {
+            background: var(--linen);
+        }
+
+        .service.selected {
+            background: var(--clay);
+            color: var(--paper);
+        }
+
+        .service .sname {
+            font-family: 'Fraunces', serif;
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .service .sprice {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .service .sdur {
+            font-size: 12px;
+            opacity: 0.55;
+            margin-top: 4px;
+        }
+
+        .stylist-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .stylist {
+            padding: 12px 18px;
+            border: 1px solid var(--ink);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 14px;
+            background: var(--paper);
+        }
+
+        .stylist.selected {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .cal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .cal-header button {
+            background: none;
+            border: 1px solid var(--ink);
+            width: 34px;
+            height: 34px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: var(--radius);
+        }
+
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .cal-dow {
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #8a7f6a;
+            padding-bottom: 6px;
+        }
+
+        .cal-day {
+            text-align: center;
+            padding: 12px 0;
+            border: 1px solid #ddd0b3;
+            cursor: pointer;
+            font-size: 14px;
+            background: var(--paper);
+        }
+
+        .cal-day.disabled {
+            opacity: 0.25;
+            cursor: not-allowed;
+        }
+
+        .cal-day.selected {
+            background: var(--clay);
+            color: var(--paper);
+            border-color: var(--clay);
+        }
+
+        .cal-day.empty {
+            border: none;
+            cursor: default;
+        }
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .time-slot {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid var(--ink);
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: var(--radius);
+            background: var(--paper);
+        }
+
+        .time-slot.selected {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .time-slot.taken {
+            opacity: 0.25;
+            text-decoration: line-through;
+            cursor: not-allowed;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            max-width: 520px;
+        }
+
+        .form-grid label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #7a6f5c;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .form-grid input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--ink);
+            background: var(--paper);
+            font-size: 15px;
+            border-radius: var(--radius);
+        }
+
+        .form-grid .full {
+            grid-column: 1 / -1;
+        }
+
+        .summary {
+            background: var(--linen);
+            border: 1px solid #ddd0b3;
+            padding: 22px;
+            margin-top: 24px;
+            font-size: 14px;
+        }
+
+        .summary .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #ddd0b3;
+        }
+
+        .summary .row:last-child {
+            border-bottom: none;
+            font-weight: 600;
+        }
+
+        .step-error {
+            color: var(--clay-dark);
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        #toast {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-30px);
+            background: var(--moss);
+            color: var(--paper);
+            padding: 16px 22px;
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(44,38,32,0.25);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            max-width: 90%;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s ease, transform .3s ease;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+
+        #toast .toast-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--paper);
+            color: var(--moss);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        #toast .toast-text b {
+            display: block;
+            font-family: 'Fraunces', serif;
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+
+        footer {
+            padding: 30px 0;
+            text-align: center;
+            font-size: 13px;
+            color: #8a7f6a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap">
+            <div class="logo">Cottage <span>& Co.</span></div>
+        </div>
+    </header>
+
+    <div id="mainSite">
+        <section class="hero">
+            <div class="wrap">
+                <div class="eyebrow">Austin, TX · 78704</div>
+                <h1>Book your chair, <em>no phone tag</em> required.</h1>
+                <p>A cozy cottage salon experience — now bookable in under a minute, any hour of the day.</p>
+                <div style="margin-top:32px;"><button class="btn"
+                        onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book an
+                        appointment</button></div>
+            </div>
+        </section>
+
+        <section id="book">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">Step 1</div>
+                    <h2>Choose a service</h2>
+                </div>
+                <div class="services-grid" id="servicesGrid"></div>
+
+                <div class="section-head" style="margin-top:48px;">
+                    <div class="eyebrow">Step 2</div>
+                    <h2>Choose your stylist</h2>
+                </div>
+                <div class="stylist-row" id="stylistRow"></div>
+
+                <div class="section-head" style="margin-top:48px;">
+                    <div class="eyebrow">Step 3</div>
+                    <h2>Pick a date &amp; time</h2>
+                </div>
+                <div class="cal-header">
+                    <button onclick="changeMonth(-1)">‹</button>
+                    <h3 id="calMonthLabel"></h3>
+                    <button onclick="changeMonth(1)">›</button>
+                </div>
+                <div class="cal-grid" id="calGrid"></div>
+                <div class="time-grid" id="timeGrid"></div>
+
+                <div class="section-head" style="margin-top:48px;">
+                    <div class="eyebrow">Step 4</div>
+                    <h2>Your details</h2>
+                </div>
+                <div class="form-grid">
+                    <div class="full"><label>Full name</label><input type="text" id="custName" placeholder="Jane Doe">
+                    </div>
+                    <div><label>Phone</label><input type="tel" id="custPhone" placeholder="(512) 000-0000"></div>
+                    <div><label>Email</label><input type="email" id="custEmail" placeholder="jane@email.com"></div>
+                </div>
+
+                <div class="summary" id="summaryBox" style="display:none;">
+                    <div class="row"><span>Service</span><span id="sumService">—</span></div>
+                    <div class="row"><span>Stylist</span><span id="sumStylist">—</span></div>
+                    <div class="row"><span>Date &amp; time</span><span id="sumDateTime">—</span></div>
+                    <div class="row"><span>Total</span><span id="sumPrice">—</span></div>
+                </div>
+
+                <div class="step-error" id="stepError">Please complete all steps above before confirming.</div>
+
+                <div style="margin-top:24px;">
+                    <button class="btn" id="confirmBtn" onclick="confirmBooking()">Confirm booking</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="toast">
+        <div class="toast-icon">✓</div>
+        <div class="toast-text">
+            <b>Booking confirmed!</b>
+            <span id="toastDetails"></span>
+        </div>
+    </div>
+
+    <footer>Cottage &amp; Co. · Powered by a booking system built for you</footer>
+
+    <script type="module">
+        import { db } from "./firebase-config.js";
+        import { collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        const EMAILJS_PUBLIC_KEY = "kGhv2V76tFXOkQE-b";
+        const EMAILJS_SERVICE_ID = "service_zwyceju";
+        const EMAILJS_TEMPLATE_CUSTOMER = "template_24yatn1";
+        const EMAILJS_TEMPLATE_OWNER = "template_hdjd3hg";
+        const OWNER_EMAIL = "ubaidmalikwebdeveloper@gmail.com";
+
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+
+        const SERVICES = [
+            { id: 'cut', name: 'Haircut & Style', price: 65, duration: 45 },
+            { id: 'balayage', name: 'Balayage', price: 180, duration: 150 },
+            { id: 'color', name: 'Single Process Color', price: 95, duration: 90 },
+            { id: 'highlights', name: 'Foil Highlights', price: 140, duration: 120 },
+            { id: 'lashperm', name: 'Lash Perm & Tint', price: 55, duration: 30 },
+        ];
+        const STYLISTS = ['Sovay', 'Jon', 'David', 'A.K.B.', 'No preference'];
+        const ALL_TIMES = ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
+
+        let state = { service: null, stylist: null, date: null, time: null, monthOffset: 0 };
+
+        function renderServices() {
+            document.getElementById('servicesGrid').innerHTML = SERVICES.map(s => `
+    <div class="service ${state.service?.id === s.id ? 'selected' : ''}" onclick="selectService('${s.id}')">
+      <div class="sname">${s.name}</div><div class="sprice">$${s.price}</div><div class="sdur">${s.duration} min</div>
+    </div>`).join('');
+        }
+        window.selectService = (id) => { state.service = SERVICES.find(s => s.id === id); renderServices(); updateSummary(); };
+
+        function renderStylists() {
+            document.getElementById('stylistRow').innerHTML = STYLISTS.map(name => `
+    <div class="stylist ${state.stylist === name ? 'selected' : ''}" onclick="selectStylist('${name}')">${name}</div>`).join('');
+        }
+        window.selectStylist = (name) => { state.stylist = name; renderStylists(); updateSummary(); renderTimes(); };
+
+        function renderCalendar() {
+            const today = new Date();
+            const target = new Date(today.getFullYear(), today.getMonth() + state.monthOffset, 1);
+            document.getElementById('calMonthLabel').textContent = target.toLocaleString('default', { month: 'long', year: 'numeric' });
+            const firstDay = target.getDay();
+            const daysInMonth = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+            let html = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<div class="cal-dow">${d}</div>`).join('');
+            for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateObj = new Date(target.getFullYear(), target.getMonth(), d);
+                const isPast = dateObj < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                const isSun = dateObj.getDay() === 0;
+                const dateStr = dateObj.toISOString().split('T')[0];
+                const disabled = isPast || isSun;
+                const selected = state.date === dateStr;
+                html += `<div class="cal-day ${disabled ? 'disabled' : ''} ${selected ? 'selected' : ''}" ${disabled ? '' : `onclick="selectDate('${dateStr}')"`}>${d}</div>`;
+            }
+            document.getElementById('calGrid').innerHTML = html;
+        }
+        window.changeMonth = (dir) => { state.monthOffset = Math.max(0, state.monthOffset + dir); renderCalendar(); };
+        window.selectDate = (dateStr) => { state.date = dateStr; state.time = null; renderCalendar(); renderTimes(); updateSummary(); };
+
+        async function renderTimes() {
+            const grid = document.getElementById('timeGrid');
+            if (!state.date) { grid.innerHTML = ''; return; }
+            grid.innerHTML = `<div style="font-size:13px;color:#8a7f6a;">Checking availability…</div>`;
+
+            // Live check against Firestore: which times are already taken for this date+stylist
+            const q = query(collection(db, "bookings"), where("date", "==", state.date), where("stylist", "==", state.stylist || ""));
+            let takenTimes = [];
+            try {
+                const snap = await getDocs(q);
+                takenTimes = snap.docs.map(d => d.data().time);
+            } catch (e) {
+                console.warn("Could not check live availability yet — add your Firebase config in firebase-config.js", e);
+            }
+
+            grid.innerHTML = ALL_TIMES.map(t => {
+                const taken = takenTimes.includes(t);
+                const selected = state.time === t;
+                return `<div class="time-slot ${taken ? 'taken' : ''} ${selected ? 'selected' : ''}" ${taken ? '' : `onclick="selectTime('${t}')"`}>${t}</div>`;
+            }).join('');
+        }
+        window.selectTime = (t) => {
+            state.time = t; renderTimes().then(() => { 
+                document.querySelectorAll('.time-slot').forEach(el => { if (el.textContent === t) el.classList.add('selected'); });
+            }); updateSummary();
+        };
+
+        function updateSummary() {
+            const box = document.getElementById('summaryBox');
+            if (state.service || state.stylist || state.date) {
+                box.style.display = 'block';
+                document.getElementById('sumService').textContent = state.service ? state.service.name : '—';
+                document.getElementById('sumStylist').textContent = state.stylist || '—';
+                document.getElementById('sumDateTime').textContent = (state.date && state.time) ? `${state.date} at ${state.time}` : '—';
+                document.getElementById('sumPrice').textContent = state.service ? `$${state.service.price}` : '—';
+            }
+        }
+
+        window.confirmBooking = async () => {
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const email = document.getElementById('custEmail').value.trim();
+            const errorBox = document.getElementById('stepError');
+            const btn = document.getElementById('confirmBtn');
+
+            if (!state.service || !state.stylist || !state.date || !state.time || !name || !phone) {
+                errorBox.style.display = 'block';
+                return;
+            }
+            errorBox.style.display = 'none';
+            btn.disabled = true;
+            btn.textContent = 'Booking…';
+
+            const booking = {
+                service: state.service.name,
+                price: state.service.price,
+                stylist: state.stylist,
+                date: state.date,
+                time: state.time,
+                name, phone, email,
+                createdAt: new Date().toISOString()
+            };
+            try {
+                await addDoc(collection(db, "bookings"), booking);
+                if (email) {
+                    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_CUSTOMER, {
+                        to_email: email, customer_name: name, service: booking.service,
+                        stylist: booking.stylist, date: booking.date, time: booking.time, price: booking.price
+                    });
+                }
+                await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_OWNER, {
+                    to_email: OWNER_EMAIL, customer_name: name, customer_phone: phone, customer_email: email,
+                    service: booking.service, stylist: booking.stylist, date: booking.date, time: booking.time
+                });
+                showToast(`${booking.service} with ${booking.stylist} on ${booking.date} at ${booking.time}. A confirmation was sent to ${email || phone}.`);
+                state = { service: null, stylist: null, date: null, time: null, monthOffset: 0 };
+                document.getElementById('custName').value = '';
+                document.getElementById('custPhone').value = '';
+                document.getElementById('custEmail').value = '';
+                document.getElementById('summaryBox').style.display = 'none';
+                renderServices();
+                renderStylists();
+                renderCalendar();
+                renderTimes();
+
+                btn.disabled = false;
+                btn.textContent = 'Confirm booking';
+            } catch (err) {
+                console.error(err);
+                alert("Couldn't complete the booking — check that firebase-config.js and the EmailJS keys are filled in.");
+                btn.disabled = false;
+                btn.textContent = 'Confirm booking';
+            }
+        };
+
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastDetails').textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 6000);
+        }
+
+        renderServices();
+        renderStylists();
+        renderCalendar();
+        renderTimes();
+    </script>
+</body>
+
+</html>
